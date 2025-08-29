@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro  </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- شريط التنقل -->
+        <nav class="navbar">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="logo" id="logo">
+                <span>Micro</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="ابحث في Micro..." id="search-input">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-actions">
+                <button class="btn btn-secondary" id="upload-btn"><i class="fas fa-upload"></i> رفع فيديو</button>
+                <button class="btn btn-primary" id="signin-btn"><i class="fas fa-user"></i> تسجيل الدخول</button>
+                <button class="language-toggle" id="language-toggle">
+                    <i class="fas fa-globe"></i>
+                </button>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <!-- الشريط الجانبي -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-item active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>الصفحة الرئيسية</span>
+                </div>
+                <div class="sidebar-item" data-page="trending">
+                    <i class="fas fa-fire"></i>
+                    <span>الأكثر شيوعاً</span>
+                </div>
+                <div class="sidebar-item" data-page="subscriptions">
+                    <i class="fas fa-play-circle"></i>
+                    <span>الاشتراكات</span>
+                </div>
+                <div class="sidebar-item" data-page="my-channel">
+                    <i class="fas fa-user-circle"></i>
+                    <span>قناتي</span>
+                </div>
+                <div class="sidebar-item" data-page="creator-studio">
+                    <i class="fas fa-tv"></i>
+                    <span>استوديو المنشئ</span>
+                </div>
+                <div class="sidebar-item" data-page="history">
+                    <i class="fas fa-history"></i>
+                    <span>التاريخ</span>
+                </div>
+                <div class="sidebar-item" data-page="liked">
+                    <i class="fas fa-thumbs-up"></i>
+                    <span>مقاطع أعجبتني</span>
+                </div>
+                <hr style="border: none; border-top: 1px solid #333; margin: 0.5rem 0;">
+                <div class="sidebar-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </div>
+                <div class="sidebar-item" data-page="help">
+                    <i class="fas fa-question-circle"></i>
+                    <span>المساعدة</span>
+                </div>
+            </aside>
+            
+            <!-- منطقة الفيديوهات - الصفحة الرئيسية -->
+            <main class="content page active" id="home-page">
+                <div class="banner">
+                    <div class="banner-content">
+                        <h2>مرحباً بك في Micro</h2>
+                        <p>منصةالفيديو الرائدة</p>
+                    </div>
+                    <button class="btn btn-primary" id="explore-btn">استكشف الآن</button>
+                </div>
+                
+                <h2>الفيديوهات المقترحة</h2>
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">الكل</button>
+                    <button class="category-btn" data-category="music">موسيقى</button>
+                    <button class="category-btn" data-category="gaming">ألعاب</button>
+                    <button class="category-btn" data-category="programming">برمجة</button>
+                    <button class="category-btn" data-category="education">تعليم</button>
+                </div>
+                
+                <div class="video-grid" id="video-grid">
+                    <!-- سيتم ملؤها ديناميكياً عند رفع الفيديوهات -->
+                    <div class="empty-state">
+                        <i class="fas fa-video" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                        <h3>لا توجد فيديوهات حتى الآن</h3>
+                        <p>Micro من يرفع فيديو على المنصة!</p>
+                        <button class="btn btn-primary" id="first-upload-btn">رفع فيديو</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- صفحة رفع الفيديو -->
+            <main class="content page" id="upload-page">
+                <h2>رفع فيديو جديد</h2>
+                <div class="upload-form">
+                    <div class="upload-preview" id="upload-preview">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem;"></i>
+                        <p>انقر لتحميل فيديو أو اسحب وأفلت الملف هنا</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video-title">عنوان الفيديو</label>
+                        <input type="text" id="video-title" placeholder="أدخل عنوان جذاب للفيديو">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video-description">وصف الفيديو</label>
+                        <textarea id="video-description" placeholder="أدخل وصفاً تفصيلياً للفيديو" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video-thumbnail">صورة المصغرة</label>
+                        <input type="file" id="video-thumbnail" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video-file">ملف الفيديو</label>
+                        <input type="file" id="video-file" accept="video/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video-category">الفئة</label>
+                        <select id="video-category">
+                            <option value="music">موسيقى</option>
+                            <option value="gaming">ألعاب</option>
+                            <option value="programming">برمجة</option>
+                            <option value="education">تعليم</option>
+                            <option value="entertainment">ترفيه</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video-tags">الكلمات المفتاحية (مفصولة بفواصل)</label>
+                        <input type="text" id="video-tags" placeholder="كلمة, كلمتين, ثلاث كلمات">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video-visibility">الخصوصية</label>
+                        <select id="video-visibility">
+                            <option value="public">عام</option>
+                            <option value="unlisted">غير مدرج</option>
+                            <option value="private">خاص</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="submit-upload">رفع الفيديو</button>
+                </div>
+            </main>
+
+            <!-- صفحة قناتي -->
+            <main class="content page" id="my-channel-page">
+                <div class="channel-banner" id="channel-banner">
+                    <i class="fas fa-camera" style="font-size: 2rem;"></i>
+                    <p>انقر لتغيير صورة الغلاف</p>
+                    <input type="file" id="banner-upload" accept="image/*">
+                </div>
+                
+                <div class="channel-header">
+                    <div class="channel-avatar" id="channel-avatar">
+                        <i class="fas fa-user"></i>
+                        <input type="file" id="avatar-upload" accept="image/*">
+                    </div>
+                    <div class="channel-info">
+                        <h1 id="channel-name">قناتي</h1>
+                        <p id="channel-handle">@username</p>
+                        <div class="channel-stats">
+                            <span id="channel-subs">0 مشترك</span>
+                            <span id="channel-videos">0 فيديو</span>
+                            <span id="channel-views">0 مشاهدة</span>
+                        </div>
+                        <div class="channel-actions">
+                            <button class="btn btn-secondary" id="customize-channel">
+                                <i class="fas fa-paint-brush"></i> تخصيص القناة
+                            </button>
+                            <button class="btn btn-primary" id="manage-videos">
+                                <i class="fas fa-film"></i> إدارة الفيديوهات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="videos">الفيديوهات</div>
+                        <div class="tab" data-tab="about">حول القناة</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="videos-tab">
+                        <div class="video-grid" id="channel-video-grid">
+                            <!-- سيتم ملؤها ديناميكياً -->
+                            <div class="empty-state">
+                                <i class="fas fa-video" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                                <h3>لا توجد فيديوهات في قناتك بعد</h3>
+                                <p>ابدأ برفع أول فيديو لك!</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="about-tab">
+                        <div class="card">
+                            <h3>حول القناة</h3>
+                            <p id="channel-description">لم تقم بإضافة وصف للقناة بعد.</p>
+                            <button class="btn btn-secondary" id="edit-channel-description">
+                                <i class="fas fa-edit"></i> تعديل الوصف
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>تفاصيل القناة</h3>
+                            <p><strong>تاريخ الانضمام:</strong> <span id="join-date">-</span></p>
+                            <p><strong>البلد:</strong> <span id="channel-country">غير محدد</span></p>
+                            <button class="btn btn-secondary" id="edit-channel-details">
+                                <i class="fas fa-edit"></i> تعديل التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- صفحة إدارة الفيديوهات -->
+            <main class="content page" id="manage-videos-page">
+                <h2>إدارة الفيديوهات</h2>
+                <p>هنا يمكنك إدارة الفيديوهات التي رفعتها على قناتك</p>
+                
+                <div class="video-management">
+                    <div class="video-list" id="video-list">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                        <div class="empty-state">
+                            <i class="fas fa-video" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                            <h3>لا توجد فيديوهات لإدارتها بعد</h3>
+                            <p>ابدأ برفع أول فيديو لك!</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- صفحات أخرى -->
+            <main class="content page" id="trending-page">
+                <h2>الفيديوهات الأكثر شيوعاً</h2>
+                <div class="video-grid" id="trending-grid">
+                    <!-- سيتم ملؤها ديناميكياً -->
+                    <div class="empty-state">
+                        <i class="fas fa-fire" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                        <h3>لا توجد فيديوهات شائعة بعد</h3>
+                        <p>كن أول من يصنع محتوى viral على المنصة!</p>
+                    </div>
+                </div>
+            </main>
+
+            <main class="content page" id="creator-studio-page">
+                <h2>استوديو المنشئ</h2>
+                
+                <div class="analytics-cards">
+                    <div class="analytics-card">
+                        <h3 id="total-views">0</h3>
+                        <p>إجمالي المشاهدات</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h3 id="subscribers-count">0</h3>
+                        <p>المشتركين</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h3 id="videos-count">0</h3>
+                        <p>الفيديوهات</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h3 id="watch-time">0</h3>
+                        <p>دقائق المشاهدة</p>
+                    </div>
+                </div>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="analytics">التحليلات</div>
+                        <div class="tab" data-tab="content">المحتوى</div>
+                        <div class="tab" data-tab="comments">التعليقات</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="analytics-tab">
+                        <div class="card">
+                            <h3>أداء الفيديوهات</h3>
+                            <p>هنا يمكنك رؤية إحصائيات أداء فيديوهاتك.</p>
+                            <div class="empty-state">
+                                <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                                <h3>لا توجد بيانات تحليلية بعد</h3>
+                                <p>بمجرد أن تبدأ في رفع الفيديوهات، ستظهر التحليلات هنا</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="content-tab">
+                        <div class="card">
+                            <h3>إدارة المحتوى</h3>
+                            <p>هنا يمكنك إدارة فيديوهاتك وقوائم التشغيل.</p>
+                            <button class="btn btn-primary" id="go-to-manage-videos">
+                                <i class="fas fa-film"></i> الانتقال إلى إدارة الفيديوهات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="comments-tab">
+                        <div class="card">
+                            <h3>إدارة التعليقات</h3>
+                            <p>هنا يمكنك إدارة التعليقات على فيديوهاتك.</p>
+                            <div class="empty-state">
+                                <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                                <h3>لا توجد تعليقات لإدارتها بعد</h3>
+                                <p>بمجرد أن يحصل فيديو لك على تعليقات، ستظهر هنا</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- صفحات إضافية -->
+            <main class="content page" id="subscriptions-page">
+                <h2>قنواتك المشترك فيها</h2>
+                <div class="empty-state">
+                    <i class="fas fa-play-circle" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                    <h3>لست مشتركاً في أي قنوات بعد</h3>
+                    <p>اشترك في القنوات التي تعجبك لمشاهدة أحدث فيديوهاتهم هنا</p>
+                </div>
+            </main>
+
+            <main class="content page" id="history-page">
+                <h2>سجل المشاهدة</h2>
+                <div class="empty-state">
+                    <i class="fas fa-history" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                    <h3>سجل المشاهدة فارغ</h3>
+                    <p>الفيديوهات التي تشاهدها ستظهر هنا</p>
+                </div>
+            </main>
+
+            <main class="content page" id="liked-page">
+                <h2>الفيديوهات التي أعجبتك</h2>
+                <div class="empty-state">
+                    <i class="fas fa-thumbs-up" style="font-size: 3rem; margin-bottom: 1rem; color: #aaa;"></i>
+                    <h3>لم تعجب بأي فيديو بعد</h3>
+                    <p>اضغط على زر الإعجاب في أي فيديو لتظهر هنا</p>
+                </div>
+            </main>
+
+            <main class="content page" id="settings-page">
+                <h2>الإعدادات</h2>
+                <div class="card">
+                    <h3>الإعدادات العامة</h3>
+                    <div class="toggle-label">
+                        <span>الوضع الليلي</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dark-mode-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-label">
+                        <span>التشغيل التلقائي</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoplay-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-label">
+                        <span>جودة تلقائية</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-quality-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>إعدادات الخصوصية</h3>
+                    <div class="toggle-label">
+                        <span>حفظ سجل المشاهدة</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="history-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-label">
+                        <span>البحث الآمن</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="safe-search-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </main>
+
+            <main class="content page" id="help-page">
+                <h2>مركز المساعدة</h2>
+                <div class="card">
+                    <h3>كيفية استخدام Micro</h3>
+                    <p>مرحباً بك في Micro! هنا بعض النصائح للبدء:</p>
+                    <ul>
+                        <li>انقر على "رفع فيديو" لبدء مشاركة محتواك</li>
+                        <li>استخدم شريط البحث للعثور على الفيديوهات التي تهمك</li>
+                        <li>اشترك في القنوات التي تعجبك لمتابعة أحدث محتواهم</li>
+                        <li>استخدم الأزرار تحت كل فيديو للإعجاب والمشاركة</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>الأسئلة الشائعة</h3>
+                    <div class="faq-item">
+                        <h4>كيف أرفع فيديو؟</h4>
+                        <p>انقر على زر "رفع فيديو" في الشريط العلوي، ثم اتبع الخطوات لتحميل الفيديو وإضافة التفاصيل.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>كيف أخصص قناتي؟</h4>
+                        <p>اذهب إلى "قناتي" ثم انقر على "تخصيص القناة" لتغيير الصورة والغلاف والإعدادات.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>كيف أدير الفيديوهات التي رفعتها؟</h4>
+                        <p>اذهب إلى "قناتي" ثم انقر على "إدارة الفيديوهات" لعرض وتعديل أو حذف الفيديوهات.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- مشغل الفيديو -->
+    <div class="video-player" id="video-player">
+        <div class="player-container">
+            <div class="close-player" id="close-player">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="video-container">
+                <video controls id="main-video">
+                    <source src="" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+            
+            <div class="video-info">
+                <h2 id="player-title">عنوان الفيديو</h2>
+                <div class="video-meta">
+                    <span id="player-views">0 مشاهدة</span> • 
+                    <span id="player-date">الآن</span>
+                </div>
+            </div>
+            
+            <div class="video-actions">
+                <div class="action-btn" id="like-btn">
+                    <i class="fas fa-thumbs-up"></i>
+                    <span id="like-count">0</span>
+                </div>
+                <div class="action-btn" id="dislike-btn">
+                    <i class="fas fa-thumbs-down"></i>
+                    <span>غير معجب</span>
+                </div>
+                <div class="action-btn" id="share-btn">
+                    <i class="fas fa-share"></i>
+                    <span>مشاركة</span>
+                </div>
+                <div class="action-btn" id="save-btn">
+                    <i class="fas fa-save"></i>
+                    <span>حفظ</span>
+                </div>
+            </div>
+            
+            <div class="comments-section" id="comments-section">
+                <h3>التعليقات (<span id="comments-count">0</span>)</h3>
+                <div id="comments-container">
+                    <!-- التعليقات سيتم إضافتها ديناميكياً -->
+                    <div class="empty-state">
+                        <i class="fas fa-comments" style="font-size: 2rem; margin-bottom: 1rem; color: #aaa;"></i>
+                        <p>لا توجد تعليقات بعد. كن أول من يعلق!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة تسجيل الدخول -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-auth-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>تسجيل الدخول إلى Micro</h2>
+            <p>استمتع بتجربة شخصية على منصتنا</p>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">تسجيل الدخول</div>
+                <div class="auth-tab" data-tab="register">إنشاء حساب</div>
+            </div>
+            
+            <div class="auth-form active" id="login-form">
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                
+                <button class="btn btn-primary" style="width: 100%;" id="login-btn">تسجيل الدخول</button>
+                
+                <div style="text-align: center; margin: 1.5rem 0; color: #aaa;">أو</div>
+                
+                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                    <button class="btn btn-secondary" style="width: 100%;" id="google-login">
+                        <i class="fab fa-google"></i> تسجيل الدخول باستخدام Google
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%;" id="facebook-login">
+                        <i class="fab fa-facebook"></i> تسجيل الدخول باستخدام Facebook
+                    </button>
+                </div>
+            </div>
+            
+            <div class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="new-email">البريد الإلكتروني</label>
+                    <input type="email" id="new-email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="new-password">كلمة المرور</label>
+                    <input type="password" id="new-password" placeholder="أنشئ كلمة مرور قوية">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirm-password" placeholder="أعد إدخال كلمة المرور">
+                </div>
+                
+                <div class="form-group">
+                    <label for="channel-name">اسم القناة</label>
+                    <input type="text" id="channel-name-input" placeholder="اسم قناتك على Micro">
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%;" id="register-btn">إنشاء حساب</button>
+            </div>
+            
+            <p style="text-align: center; color: #aaa; font-size: 0.9rem; margin-top: 1.5rem;">
+                بالاستمرار، أنت توافق على <a href="#" style="color: var(--accent-color);">شروط الخدمة</a> 
+                و<a href="#" style="color: var(--accent-color);">سياسة الخصوصية</a> الخاصة بنا
+            </p>
+        </div>
+    </div>
+
+    <!-- إشعار -->
+    <div class="notification" id="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
